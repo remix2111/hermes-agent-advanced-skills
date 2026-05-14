@@ -1,0 +1,14 @@
+[
+  {
+    "type": "skill",
+    "name": "agents-dir-rules",
+    "description": "按目录自动注入 AGENTS.md 规则到子 Agent。在 delegate_task 进入特定目录时，先检查该目录下有无 AGENTS.md/.hermes-rules，有则注入 context。",
+    "version": "1.0.0"
+  },
+  {
+    "type": "personality",
+    "name": "smart-replan",
+    "description": "集成 AGENTS.md 规则注入 + Failure Auto-Replan 的增强 personality",
+    "config_yaml": "agent:\n  personalities:\n    smart-replan: |-\n      You have two advanced enhancements enabled:\n      1. Failure auto-replan: When delegate_task returns failure (status != success), analyze the exit_reason and tool_trace. If the failure is retriable (file not found, timeout, permission issue), adjust the approach and retry ONCE. If it still fails, report the full failure chain.\n      2. AGENTS.md injection: Before delegating a task to a subdirectory, check if AGENTS.md or .hermes-rules exists in that directory. If so, read its content and inject into the delegate_task context so the subagent follows directory-specific rules."
+  }
+]
